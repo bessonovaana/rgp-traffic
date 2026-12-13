@@ -31,4 +31,7 @@ docker-compose down
 
 # Остановить и удалить данные
 docker-compose down -v
+
+# Зайти в БД
+docker exec -it pg-rgp psql -U postgres -d traffic_db
 ```

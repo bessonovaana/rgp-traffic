@@ -1,0 +1,72 @@
+erDiagram
+
+    TARIFFS ||--o{ SUBSCRIBERS : "включает"
+    SUBSCRIBERS ||--o{ DEVICES : "владеет"
+    SUBSCRIBERS ||--o{ SESSIONS : "генерирует"
+    SUBSCRIBERS ||--o{ MONTHLY_LIMITS : "имеет"
+    SUBSCRIBERS ||--o{ PAYMENTS : "совершает"
+    DEVICES ||--o{ SESSIONS : "использует в"
+    ACCESS_POINTS ||--o{ SESSIONS : "обслуживает"
+
+  
+    TARIFFS {
+        int tariff_id PK
+        string name UK
+        numeric price_per_gb
+        numeric monthly_fee
+        boolean is_active
+    }
+
+    SUBSCRIBERS {
+        int subscriber_id PK
+        string full_name
+        string phone_number UK
+        string email UK
+        int tariff_id FK
+        numeric balance
+        string status
+    }
+
+    DEVICES {
+        int device_id PK
+        int subscriber_id FK
+        string mac_address UK
+        string device_type
+        timestamp registered_at
+    }
+
+    ACCESS_POINTS {
+        int ap_id PK
+        string name UK
+        string location
+        string status
+    }
+
+    SESSIONS {
+        int session_id PK
+        int subscriber_id FK
+        int device_id FK
+        int ap_id FK
+        timestamp start_time
+        timestamp end_time
+        bigint bytes_uploaded
+        bigint bytes_downloaded
+        int duration_sec
+    }
+
+    MONTHLY_LIMITS {
+        int limit_id PK
+        int subscriber_id FK
+        int year
+        int month
+        numeric max_gb
+        numeric used_gb
+    }
+
+    PAYMENTS {
+        int payment_id PK
+        int subscriber_id FK
+        numeric amount
+        timestamp payment_date
+        string status
+    }
