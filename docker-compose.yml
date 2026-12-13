@@ -1,0 +1,25 @@
+version: '3.8'
+
+services:
+  postgres-traffic:
+    image: postgres:16
+    container_name: pg-rgp
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: secret
+      POSTGRES_DB: traffic_db
+    ports:
+      - "5433:5432"
+    volumes:
+      - pg_rgp_data:/var/lib/postgresql/data
+      - ./schema.sql:/docker-entrypoint-initdb.d/1-schema.sql
+      - ./data.sql:/docker-entrypoint-initdb.d/2-data.sql
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d traffic_db"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  pg_rgp_data:
