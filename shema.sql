@@ -1,4 +1,4 @@
--- 1. Тарифы
+-- Тарифы
 CREATE TABLE tariffs (
     tariff_id SERIAL PRIMARY KEY,
     name VARCHAR(50) NOT NULL UNIQUE,
@@ -7,7 +7,7 @@ CREATE TABLE tariffs (
     is_active BOOLEAN NOT NULL DEFAULT TRUE
 );
 
--- 2. Абоненты
+-- Абоненты
 CREATE TABLE subscribers (
     subscriber_id SERIAL PRIMARY KEY,
     full_name VARCHAR(100) NOT NULL,
@@ -18,7 +18,7 @@ CREATE TABLE subscribers (
     status VARCHAR(20) NOT NULL DEFAULT 'active' CHECK (status IN ('active', 'blocked', 'suspended'))
 );
 
--- 3. Устройства абонентов
+-- Устройства абонентов
 CREATE TABLE devices (
     device_id SERIAL PRIMARY KEY,
     subscriber_id INT NOT NULL REFERENCES subscribers(subscriber_id) ON DELETE CASCADE,
@@ -27,7 +27,7 @@ CREATE TABLE devices (
     registered_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
--- 4. Точки доступа (сетевое оборудование)
+-- Точки доступа (сетевое оборудование)
 CREATE TABLE access_points (
     ap_id SERIAL PRIMARY KEY,
     name VARCHAR(100) NOT NULL UNIQUE,
@@ -35,7 +35,7 @@ CREATE TABLE access_points (
     status VARCHAR(20) NOT NULL DEFAULT 'online' CHECK (status IN ('online', 'offline', 'maintenance'))
 );
 
--- 5. Сессии интернет-трафика
+-- Сессии интернет-трафика
 CREATE TABLE sessions (
     session_id SERIAL PRIMARY KEY,
     subscriber_id INT NOT NULL REFERENCES subscribers(subscriber_id),
@@ -48,7 +48,7 @@ CREATE TABLE sessions (
     duration_sec INT CHECK (duration_sec >= 0)
 );
 
--- 6. Месячные лимиты трафика
+-- Месячные лимиты трафика
 CREATE TABLE monthly_limits (
     limit_id SERIAL PRIMARY KEY,
     subscriber_id INT NOT NULL REFERENCES subscribers(subscriber_id),
@@ -59,7 +59,7 @@ CREATE TABLE monthly_limits (
     UNIQUE (subscriber_id, year, month)
 );
 
--- 7. Платежи
+-- Платежи
 CREATE TABLE payments (
     payment_id SERIAL PRIMARY KEY,
     subscriber_id INT NOT NULL REFERENCES subscribers(subscriber_id),
@@ -68,7 +68,7 @@ CREATE TABLE payments (
     status VARCHAR(20) NOT NULL DEFAULT 'completed' CHECK (status IN ('pending', 'completed', 'failed'))
 );
 
--- ИНДЕКСЫ для оптимизации (требование оценки "хорошо")
+-- индексы для оптимизации 
 CREATE INDEX idx_sessions_subscriber ON sessions(subscriber_id);
 CREATE INDEX idx_sessions_start_time ON sessions(start_time);
 CREATE INDEX idx_payments_subscriber_date ON payments(subscriber_id, payment_date);
